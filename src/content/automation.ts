@@ -52,7 +52,7 @@ export const automation: SiteContent = {
   sections: {
     works: { title: 'Что внедрил', note: '3 инструмента · 3 репозитория' },
     process: { title: 'Как работаю', note: 'прототип → продакшен' },
-    experience: { title: 'Опыт', note: 'репозитории · веб · редакция' },
+    experience: { title: 'Опыт', note: 'веб · редакция' },
     contacts: { title: 'Контакты', note: 'Томск · удалённо' },
   },
   crossLink: {

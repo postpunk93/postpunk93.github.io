@@ -100,6 +100,20 @@ describe('App', () => {
     expect(screen.getByText('Два года шеф-редактором')).toBeInTheDocument()
   })
 
+  it('keeps the automation experience note focused on career history', () => {
+    render(<App edition="automation" />)
+
+    const experience = document.querySelector('#experience')
+
+    expect(experience).not.toBeNull()
+    expect(
+      within(experience as HTMLElement).getByText('веб · редакция'),
+    ).toBeInTheDocument()
+    expect(
+      within(experience as HTMLElement).queryByText(/репозитории/),
+    ).not.toBeInTheDocument()
+  })
+
   it('держит фото и одно ведущее доказательство в первом экране', () => {
     render(<App />)
 
