@@ -2,12 +2,24 @@ import { describe, expect, it } from 'vitest'
 import { contacts, texts, tools } from './shared'
 
 describe('shared facts', () => {
-  it('держит четыре самые читаемые публикации, все с просмотрами', () => {
-    expect(texts).toHaveLength(4)
+  it('держит восемь публикаций с метриками площадок', () => {
+    expect(texts).toHaveLength(8)
+    expect(texts.map(({ source, value, metricLabel }) => [
+      source,
+      value,
+      metricLabel,
+    ])).toEqual([
+      ['Хабр', '161K', 'Охват и читатели'],
+      ['Хабр', '128K', 'Охват и читатели'],
+      ['Хабр', '111K', 'Охват и читатели'],
+      ['Хабр', '29K', 'Охват и читатели'],
+      ['Хабр', '8.5K', 'Охват и читатели'],
+      ['VC', '9.7K', 'Счётчик страницы'],
+      ['VC', '7.6K', 'Счётчик страницы'],
+      ['VC', '22K', 'Счётчик страницы'],
+    ])
     for (const text of texts) {
-      expect(text.value).toMatch(/^\d+\s*тыс\.$/)
-      expect(text.href).toMatch(/^https:\/\/habr\.com\//)
-      expect(text.source).toBe('Хабр')
+      expect(text.href).toMatch(/^https:\/\/(habr\.com|vc\.ru)\//)
     }
   })
 

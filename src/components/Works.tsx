@@ -4,7 +4,7 @@ import { Arrow } from './Arrow'
 export function Works() {
   const { id, title, note } = useSection('works')
   const { lead, works, worksFoot } = useSite()
-  const unit = works[0]?.kind === 'tool' ? 'эффект' : 'просмотры'
+  const valueLabel = works[0]?.kind === 'tool' ? 'Результат' : 'Показатель'
 
   return (
     <section id={id} className="sheet sheet--works" aria-labelledby="works-title">
@@ -18,7 +18,7 @@ export function Works() {
           <span>№</span>
           <span>материал</span>
           <span>площадка</span>
-          <span>{unit}</span>
+          <span>{valueLabel}</span>
           <span />
         </div>
 
@@ -35,6 +35,12 @@ export function Works() {
             </span>
             <span className="ledger-body">
               <span className="ledger-title">{work.title}</span>
+              {work.format ? (
+                <span className="ledger-meta">{work.format}</span>
+              ) : null}
+              {work.task ? (
+                <span className="ledger-summary">{work.task}</span>
+              ) : null}
               {work.summary && work.href !== lead.href ? (
                 <span className="ledger-summary">{work.summary}</span>
               ) : null}
@@ -45,8 +51,8 @@ export function Works() {
             <span className="ledger-source">{work.source}</span>
             <span className="ledger-value">
               {work.value}
-              {work.kind === 'text' ? (
-                <span className="ledger-unit">просмотров</span>
+              {work.metricLabel ? (
+                <span className="ledger-unit">{work.metricLabel}</span>
               ) : null}
             </span>
             <Arrow className="ledger-arrow" />
@@ -54,7 +60,7 @@ export function Works() {
         ))}
       </div>
 
-      <p className="sheet-foot">{worksFoot}</p>
+      {worksFoot ? <p className="sheet-foot">{worksFoot}</p> : null}
     </section>
   )
 }

@@ -30,13 +30,6 @@ export function Hero() {
           </h1>
           <p className="statement-deck">{deck}</p>
 
-          <p className="statement-note">
-            <b>{lead.value}</b>{' '}
-            {lead.kind === 'text'
-              ? 'просмотров у лучшей статьи'
-              : 'на раскладку статьи'}
-          </p>
-
           <div className="statement-actions">
             {telegram ? (
               <a
@@ -67,7 +60,10 @@ export function Hero() {
         >
           <span className="proof-mast">
             <span>{lead.source}</span>
-            <span>{lead.kind === 'text' ? 'лонгрид' : 'инструмент'}</span>
+            <span>
+              {lead.format ??
+                (lead.kind === 'text' ? 'публикация' : 'инструмент')}
+            </span>
           </span>
           <span className="proof-rule" aria-hidden="true" />
           <span className="proof-title">{lead.title}</span>
@@ -77,7 +73,7 @@ export function Hero() {
           <span className="proof-bottom">
             <span className="proof-value">{lead.value}</span>
             <span className="proof-caption">
-              {lead.kind === 'text' ? 'просмотров' : lead.meta}
+              {lead.metricLabel ?? lead.meta}
             </span>
           </span>
           <span className="proof-open">

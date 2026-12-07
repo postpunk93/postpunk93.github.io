@@ -8,22 +8,30 @@ describe('pages', () => {
   const editor = read('../index.html')
   const automation = read('../ai/index.html')
 
-  it('помечает версии и задаёт разные заголовки', () => {
+  it('использует актуальные метаданные редакторской версии', () => {
     expect(editor).toContain('data-edition="editor"')
-    expect(automation).toContain('data-edition="automation"')
     expect(editor).toContain(
-      '<title>Александр Кузакин — редактор лонгридов для IT и B2B</title>',
+      '<title>Александр Кузакин — редактор для IT и B2B</title>',
     )
+    expect(editor).toContain(
+      'Пишу статьи под задачи бизнеса. Помогаю привлекать заявки, регистрации и подписки.',
+    )
+    expect(editor).not.toContain('Четыре лонгрида в месяц')
+    expect(editor).not.toContain('141 тыс.')
+    expect(editor).not.toContain('SaaS')
+  })
+
+  it('использует актуальные метаданные версии автоматизатора', () => {
+    expect(automation).toContain('data-edition="automation"')
     expect(automation).toContain(
       '<title>Александр Кузакин — AI-автоматизатор</title>',
     )
-  })
-
-  it('даёт разные описания под роль', () => {
-    expect(editor).toContain('Четыре лонгрида в месяц для Хабра и VC')
     expect(automation).toContain('AI-автоматизатор')
-    expect(automation).toContain('4 ч → 10 мин')
-    expect(editor).not.toContain('AI-автоматизатор.')
+    expect(automation).toContain(
+      'Наблюдаю за работой команды, нахожу повторяющиеся задачи и собираю для них инструменты. Проверяю их вместе с коллегами, которые будут ими пользоваться.',
+    )
+    expect(automation).not.toContain('4 ч → 10 мин')
+    expect(automation).not.toContain('10 минут вместо четырёх часов')
   })
 
   it('красит системную строку в цвет коврика версии', () => {

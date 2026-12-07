@@ -13,6 +13,9 @@ export interface Work {
   title: string
   source: string
   value: string
+  format?: string
+  task?: string
+  metricLabel?: string
   meta?: string
   summary?: string
   href: string
@@ -55,7 +58,7 @@ export interface SiteContent {
   deck: string
   lead: Work
   works: Work[]
-  worksFoot: string
+  worksFoot?: string
   process: ProcessBlock
   experience: ExperienceItem[]
   contacts: Contact[]
