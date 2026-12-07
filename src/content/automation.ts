@@ -38,11 +38,6 @@ export const automation: SiteContent = {
   },
   experience: [
     {
-      title: 'Три репозитория на GitHub',
-      period: 'GitHub',
-      text: 'article-layout, video-factory и vacancy-hunter — с тестами и историей коммитов.',
-    },
-    {
       title: 'Восемь лет веб-разработки',
       period: '2016—2024',
       text: 'Фриланс на PHP и Yii2. Код, который пишет модель, читаю и тестирую сам.',

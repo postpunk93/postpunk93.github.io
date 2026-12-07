@@ -3,7 +3,7 @@ import { Arrow } from './Arrow'
 
 export function Works() {
   const { id, title, note } = useSection('works')
-  const { works, worksFoot } = useSite()
+  const { lead, works, worksFoot } = useSite()
   const unit = works[0]?.kind === 'tool' ? 'эффект' : 'просмотры'
 
   return (
@@ -35,7 +35,7 @@ export function Works() {
             </span>
             <span className="ledger-body">
               <span className="ledger-title">{work.title}</span>
-              {work.summary ? (
+              {work.summary && work.href !== lead.href ? (
                 <span className="ledger-summary">{work.summary}</span>
               ) : null}
               {work.meta ? (

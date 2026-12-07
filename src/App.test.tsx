@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
@@ -59,6 +59,45 @@ describe('App', () => {
       screen.getByRole('link', { name: 'Версия для контента' }),
     ).toHaveAttribute('href', '/')
     expect(document.querySelector('#works')).not.toBeNull()
+  })
+
+  it('does not render a summary for the editor lead and separates current activity', () => {
+    render(<App />)
+
+    expect(document.querySelector('.proof-summary')).not.toBeInTheDocument()
+
+    const ongoingRow = screen.getByText('Telegram-каналы').closest('.cv-row')
+    const datedRow = screen.getByText('Шеф-редактор').closest('.cv-row')
+
+    expect(ongoingRow).toHaveClass('cv-row--ongoing')
+    expect(datedRow).not.toHaveClass('cv-row--ongoing')
+  })
+
+  it('places the automation lead summary in the proof, not its Works row', () => {
+    render(<App edition="automation" />)
+
+    const summary =
+      'Раскладывает статью на восемь площадок: VC, DTF, Пикабу, Хабр, Смартлаб, Дзен, ЖЖ и WordPress. Коллега пишет «разложи статью» и получает черновики без кода.'
+    const proof = document.querySelector('.proof')
+    const firstWorkRow = document.querySelector('.ledger-row')
+
+    expect(proof).not.toBeNull()
+    expect(firstWorkRow).not.toBeNull()
+    expect(within(proof as HTMLElement).getByText(summary)).toBeInTheDocument()
+    expect(within(firstWorkRow as HTMLElement).queryByText(summary)).not.toBeInTheDocument()
+  })
+
+  it('keeps secondary automation summaries and separates projects from experience', () => {
+    render(<App edition="automation" />)
+
+    expect(
+      screen.getByText(
+        'Черновой монтаж интервью: расшифровка, поиск реплик по сценарию, резка по паузам и таймлайн для DaVinci Resolve и Final Cut.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Три репозитория на GitHub')).not.toBeInTheDocument()
+    expect(screen.getByText('Восемь лет веб-разработки')).toBeInTheDocument()
+    expect(screen.getByText('Два года шеф-редактором')).toBeInTheDocument()
   })
 
   it('держит фото и одно ведущее доказательство в первом экране', () => {

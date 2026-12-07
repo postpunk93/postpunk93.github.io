@@ -71,6 +71,9 @@ export function Hero() {
           </span>
           <span className="proof-rule" aria-hidden="true" />
           <span className="proof-title">{lead.title}</span>
+          {lead.summary ? (
+            <span className="proof-summary">{lead.summary}</span>
+          ) : null}
           <span className="proof-bottom">
             <span className="proof-value">{lead.value}</span>
             <span className="proof-caption">

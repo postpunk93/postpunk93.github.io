@@ -34,6 +34,7 @@ export interface ExperienceItem {
   title: string
   period: string
   text: string
+  ongoing?: boolean
 }
 
 export interface Contact {

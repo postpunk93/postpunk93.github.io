@@ -487,6 +487,13 @@ main {
   letter-spacing: -0.015em;
   text-wrap: pretty;
 }
+.proof-summary {
+  display: block;
+  margin-top: 12px;
+  max-width: 62ch;
+  font: 400 12.5px/1.45 var(--sans);
+  color: var(--ink-soft);
+}
 .proof-bottom {
   margin-top: auto;
   padding-top: 24px;
@@ -725,6 +732,14 @@ main {
   padding: 14px 0;
   border-bottom: 1px solid rgba(23, 24, 15, 0.17);
 }
+.cv-row--ongoing {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mark);
+}
+.cv-row--ongoing .cv-period {
+  color: var(--mark-deep);
+}
 .cv-period {
   padding-top: 2px;
   font: 500 9px/1.5 var(--mono);
@@ -941,6 +956,9 @@ main {
     grid-column: 1 / -1;
   }
   .proof-title {
+    grid-column: 1;
+  }
+  .proof-summary {
     grid-column: 1;
   }
   .proof-bottom {

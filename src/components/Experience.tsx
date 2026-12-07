@@ -17,7 +17,10 @@ export function Experience() {
 
       <div className="cv">
         {experience.map((item) => (
-          <article className="cv-row" key={item.title}>
+          <article
+            className={`cv-row${item.ongoing ? ' cv-row--ongoing' : ''}`}
+            key={item.title}
+          >
             <p className="cv-period">{item.period}</p>
             <div className="cv-body">
               <h3>{item.title}</h3>

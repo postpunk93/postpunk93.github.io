@@ -56,6 +56,7 @@ export const editor: SiteContent = {
       title: 'Telegram-каналы',
       period: 'сейчас',
       text: 'Пишу посты для каналов.',
+      ongoing: true,
     },
   ],
   contacts,
