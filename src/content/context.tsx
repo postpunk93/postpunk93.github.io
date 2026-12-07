@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react'
-import { folioFor } from './shared'
+import { sectionMeta } from './index'
 import type { SectionId, SectionMeta, SiteContent } from './types'
 
 const SiteContext = createContext<SiteContent | null>(null)
@@ -20,11 +20,7 @@ export function useSite(): SiteContent {
   return site
 }
 
-export function useSection(
-  id: SectionId,
-): SectionMeta & { id: SectionId; folio: string } {
+export function useSection(id: SectionId): SectionMeta & { id: SectionId } {
   const site = useSite()
-  const index = site.order.indexOf(id)
-  if (index < 0) throw new Error(`Section ${id} is not in site.order`)
-  return { id, ...site.sections[id], folio: folioFor(index) }
+  return { id, ...sectionMeta(site, id) }
 }

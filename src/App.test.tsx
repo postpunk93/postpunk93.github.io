@@ -1,144 +1,72 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
-const pageSections = () =>
+const sectionIds = () =>
   Array.from(document.querySelectorAll('main > section')).map(
     (element) => element.id,
   )
-
-const rail = () => screen.getByLabelText('Содержание страницы')
-
-const railHrefs = () =>
-  within(rail())
-    .getAllByRole('link')
-    .map((link) => link.getAttribute('href'))
-    .filter((href): href is string => href?.startsWith('#') ?? false)
 
 beforeEach(() => {
   delete document.documentElement.dataset.edition
 })
 
 describe('App', () => {
-  it('по умолчанию показывает контент-выпуск', () => {
+  it('по умолчанию показывает версию редактора', () => {
     render(<App />)
 
-    expect(screen.getAllByText('Контент-маркетолог').length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('heading', { level: 2, name: /Пишу лонгриды/ }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Редактор лонгридов для IT и B2B',
+      }),
     ).toBeInTheDocument()
-    expect(pageSections()).toEqual([
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Что читают' }),
+    ).toBeInTheDocument()
+    expect(sectionIds()).toEqual([
       'top',
-      'video',
-      'texts',
-      'tools',
-      'about',
+      'works',
+      'process',
       'experience',
-      'skills',
       'contacts',
     ])
-    expect(railHrefs()).toEqual([
-      '#video',
-      '#texts',
-      '#tools',
-      '#about',
-      '#experience',
-      '#skills',
-      '#contacts',
-    ])
+
+    expect(document.querySelector('.proof')).toHaveAttribute(
+      'href',
+      'https://habr.com/ru/companies/moysklad/articles/957176/',
+    )
     expect(
-      screen.getByRole('link', { name: /Все 8 публикаций/ }),
-    ).toHaveAttribute('href', '#texts')
+      screen.getByRole('link', { name: /Написать в Telegram/ }),
+    ).toHaveAttribute('href', 'https://t.me/protopunk70')
     expect(
-      screen.getByRole('link', { name: /Версия для AI-автоматизации/ }),
+      screen.getByRole('link', { name: 'Версия для AI-автоматизации' }),
     ).toHaveAttribute('href', '/ai/')
   })
 
-  it('в AI-выпуске инструменты идут раньше текстов', () => {
+  it('в версии автоматизатора показывает инструменты', () => {
     render(<App edition="automation" />)
 
-    expect(screen.getAllByText('AI-автоматизатор').length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('heading', { level: 2, name: /Собираю AI-инструменты/ }),
+      screen.getByRole('heading', { level: 1, name: 'AI-автоматизатор' }),
     ).toBeInTheDocument()
-    expect(pageSections()).toEqual([
-      'top',
-      'video',
-      'tools',
-      'texts',
-      'about',
-      'experience',
-      'skills',
-      'contacts',
-    ])
-    expect(railHrefs()).toEqual([
-      '#video',
-      '#tools',
-      '#texts',
-      '#about',
-      '#experience',
-      '#skills',
-      '#contacts',
-    ])
     expect(
-      screen.getByRole('link', { name: /Все 3 инструмента/ }),
-    ).toHaveAttribute('href', '#tools')
-    expect(
-      screen.getByRole('link', { name: /Версия для контента/ }),
-    ).toHaveAttribute('href', '/')
-    expect(screen.getAllByText('01 · Инструменты').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('02 · Тексты').length).toBeGreaterThan(0)
-  })
-
-  it('показывает ведущую ветку в анонсах', () => {
-    const { unmount } = render(<App />)
-    expect(
-      screen.getAllByText(/Мое производство на 90 млн/).length,
-    ).toBeGreaterThan(0)
-    unmount()
-
-    render(<App edition="automation" />)
+      screen.getByRole('heading', { level: 2, name: 'Что внедрил' }),
+    ).toBeInTheDocument()
     expect(screen.getAllByText('article-layout').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('4 ч → 10 мин').length).toBeGreaterThan(0)
+    expect(
+      screen.getByRole('link', { name: 'Версия для контента' }),
+    ).toHaveAttribute('href', '/')
+    expect(document.querySelector('#works')).not.toBeNull()
   })
 
-  it('выводит эффект инструмента отдельным слотом, а не числом', () => {
-    render(<App edition="automation" />)
-
-    const effects = Array.from(
-      document.querySelectorAll('.teasers .views--effect'),
-    )
-    expect(effects).toHaveLength(3)
-    expect(effects[0]).toHaveTextContent(/4 часа/)
-    expect(effects[1]).toHaveTextContent(/5 дней/)
-    expect(effects[2]).toHaveTextContent(/один дайджест/)
-    expect(
-      document.querySelectorAll('.teasers .views:not(.views--effect)'),
-    ).toHaveLength(0)
-  })
-
-  it('держит видео, Telegram, контакты и переключатель темы', () => {
-    render(<App />)
-
-    const video = document.querySelector('video')
-    expect(video).toHaveAttribute('src', '/vizitka.mp4')
-    expect(video).toHaveAttribute('poster', '/vizitka-poster.jpg')
-    expect(
-      screen.getAllByRole('link', { name: /Написать в Telegram/ }).length,
-    ).toBeGreaterThan(0)
-    expect(
-      screen.getAllByText('kuzakin.work@gmail.com').length,
-    ).toBeGreaterThan(0)
-    expect(
-      screen.getByRole('button', { name: /Сменить тему/ }),
-    ).toBeInTheDocument()
-  })
-
-  it('держит новые заметки разделов', () => {
+  it('держит фото и одно ведущее доказательство в первом экране', () => {
     render(<App />)
 
     expect(
-      screen.getAllByText('3 инструмента · 3 публичных репозитория').length,
-    ).toBeGreaterThan(0)
-    expect(screen.getAllByText('2016—2026').length).toBeGreaterThan(0)
+      screen.getByRole('img', { name: /Александр Кузакин/ }),
+    ).toHaveAttribute('src', '/portrait.png')
+    expect(screen.getAllByText(/141 тыс\./).length).toBeGreaterThan(0)
   })
 })

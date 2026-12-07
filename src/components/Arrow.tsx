@@ -1,5 +1,3 @@
-import { Fragment } from 'react'
-
 export function Arrow({ className }: { className?: string }) {
   return (
     <svg
@@ -15,20 +13,5 @@ export function Arrow({ className }: { className?: string }) {
         strokeWidth="1.25"
       />
     </svg>
-  )
-}
-
-export function ArrowText({ text }: { text: string }) {
-  const parts = text.split('→')
-
-  return (
-    <>
-      {parts.map((part, index) => (
-        <Fragment key={index}>
-          {part}
-          {index < parts.length - 1 ? <Arrow /> : null}
-        </Fragment>
-      ))}
-    </>
   )
 }

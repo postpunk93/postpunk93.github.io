@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="АК">
-  <rect width="64" height="64" fill="#14140f"/>
-  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#e8e6df" stroke-opacity=".45"/>
-  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'PT Serif', serif" font-size="23" font-weight="700" letter-spacing="1" fill="#e8e6df">АК</text>
-  <rect x="14" y="48" width="36" height="2" fill="#b3261e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Портфолио Александра Кузакина">
+  <rect width="64" height="64" fill="#3b5641"/>
+  <rect x="14" y="8" width="36" height="48" fill="#f2ecdb"/>
+  <rect x="20" y="14" width="24" height="2" fill="#17180f"/>
+  <rect x="20" y="21" width="18" height="2" fill="#17180f"/>
+  <rect x="20" y="27" width="21" height="2" fill="#17180f"/>
+  <rect x="20" y="36" width="24" height="2" fill="#c8402c"/>
+  <rect x="20" y="43" width="12" height="6" fill="#c8402c"/>
 </svg>

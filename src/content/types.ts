@@ -1,47 +1,39 @@
 export type Edition = 'editor' | 'automation'
 
-export type SectionId =
-  | 'video'
-  | 'texts'
-  | 'tools'
-  | 'about'
-  | 'experience'
-  | 'skills'
-  | 'contacts'
+export type SectionId = 'works' | 'process' | 'experience' | 'contacts'
 
 export interface Profile {
   name: string
   role: string
-  tagline: string
   location: string
   availability: string
 }
 
-export interface TextCard {
+export interface Work {
   title: string
   source: string
-  views: string
+  value: string
+  meta?: string
+  summary?: string
   href: string
+  kind: 'text' | 'tool'
 }
 
-export interface ToolCard {
-  name: string
-  summary: string
-  stack: string[]
-  effect: string
-  href?: string
+export interface ProcessStep {
+  title: string
+  text: string
+}
+
+export interface ProcessBlock {
+  lead?: string
+  steps: ProcessStep[]
+  note: string
 }
 
 export interface ExperienceItem {
-  company: string
-  role: string
-  period: string
-  summary: string
-}
-
-export interface SkillGroup {
   title: string
-  items: string[]
+  period: string
+  text: string
 }
 
 export interface Contact {
@@ -50,38 +42,22 @@ export interface Contact {
   href: string
 }
 
-export interface ProofPoint {
-  value: string
-  label: string
-  source: string
-}
-
-export interface VideoChapter {
-  time: string
-  label: string
-}
-
 export interface SectionMeta {
   title: string
-  note?: string
-  short: string
+  note: string
 }
 
 export interface SiteContent {
   edition: Edition
   profile: Profile
   headline: string[]
-  heroLead: 'texts' | 'tools'
-  about: string[]
-  pullQuote: string
-  texts: TextCard[]
-  tools: ToolCard[]
-  videoChapters: VideoChapter[]
+  deck: string
+  lead: Work
+  works: Work[]
+  worksFoot: string
+  process: ProcessBlock
   experience: ExperienceItem[]
-  skills: SkillGroup[]
   contacts: Contact[]
-  proof: ProofPoint[]
-  order: SectionId[]
   sections: Record<SectionId, SectionMeta>
-  crossLink: { label: string; href: string }
+  crossLink: { label: string; intro: string; href: string }
 }

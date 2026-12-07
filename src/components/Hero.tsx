@@ -1,161 +1,87 @@
-import { Fragment } from 'react'
-import { editionDate, folioFor } from '../content'
 import { useSite } from '../content/context'
-import { Arrow, ArrowText } from './Arrow'
-import { ThemeToggle } from './ThemeToggle'
+import { Arrow } from './Arrow'
 
 export function Hero() {
-  const site = useSite()
-  const {
-    profile,
-    proof,
-    texts,
-    tools,
-    contacts,
-    sections,
-    order,
-    crossLink,
-    heroLead,
-    headline,
-  } = site
+  const { profile, headline, deck, lead, contacts } = useSite()
   const telegram = contacts.find((contact) => contact.label === 'Telegram')
+  const email = contacts.find((contact) => contact.label === 'Почта')
 
   return (
-    <section id="top">
-      <div className="sheet">
-        <div className="masthead" data-set>
-          <div className="dateline">
-            <span>Портфолио</span>
-            <span>{profile.role}</span>
-            <span className="dateline-right">
-              <span>
-                {profile.location} · {editionDate}
-              </span>
-              <ThemeToggle />
-            </span>
-          </div>
-          <div className="nameplate">
-            <h1>{profile.name}</h1>
-          </div>
-        </div>
+    <section id="top" className="hero">
+      <div className="hero-grid">
+        <figure className="photo">
+          <img
+            src="/portrait.png"
+            alt={`${profile.name} — фотография`}
+            width={600}
+            height={800}
+          />
+          <figcaption>
+            <span>{profile.name}</span>
+            <span>{profile.location}</span>
+          </figcaption>
+        </figure>
 
-        <div className="front">
-          <div className="front-lead" data-set>
-            <h2 className="front-headline">
-              {headline.map((line, index) => (
-                <Fragment key={line}>
-                  {line}
-                  {index < headline.length - 1 ? (
-                    <br className="lead-break" />
-                  ) : null}
-                </Fragment>
-              ))}
-            </h2>
-            <p className="front-deck">{profile.tagline}</p>
-          </div>
+        <div className="statement">
+          <h1 className="statement-title" aria-label={profile.role}>
+            {headline.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h1>
+          <p className="statement-deck">{deck}</p>
 
-          <aside
-            className="front-rail"
-            data-set
-            aria-label="Содержание страницы"
-          >
-            <p className="rail-label">В номере</p>
-            <nav className="contents" aria-label="Содержание">
-              {order.map((id, index) => (
-                <a href={`#${id}`} key={id}>
-                  <span className="n">{folioFor(index)}</span>
-                  <span>
-                    {sections[id].title}
-                    <small>{sections[id].short}</small>
-                  </span>
-                </a>
-              ))}
-            </nav>
+          <p className="statement-note">
+            <b>{lead.value}</b>{' '}
+            {lead.kind === 'text'
+              ? 'просмотров у лучшей статьи'
+              : 'на раскладку статьи'}
+          </p>
+
+          <div className="statement-actions">
             {telegram ? (
               <a
-                className="slab"
+                className="cta"
                 href={telegram.href}
                 target="_blank"
                 rel="noreferrer"
               >
                 <span>Написать в Telegram</span>
-                <Arrow className="slab-arrow" />
+                <Arrow />
               </a>
             ) : null}
-            <p className="rail-note">{profile.availability}</p>
-            <a className="rail-cross" href={crossLink.href}>
-              {crossLink.label}
-            </a>
-          </aside>
-
-          <div className="measures" data-set>
-            {proof.map((point) => (
-              <div className="measure" key={point.label}>
-                <p className="measure-value">
-                  <ArrowText text={point.value} />
-                </p>
-                <p className="measure-label">{point.label}</p>
-                <p className="measure-source">{point.source}</p>
-              </div>
-            ))}
+            {email ? (
+              <a className="statement-mail" href={email.href}>
+                {email.value}
+              </a>
+            ) : null}
           </div>
 
-          <div
-            className={heroLead === 'tools' ? 'teasers teasers--tools' : 'teasers'}
-            data-set
-          >
-            <div className="teaser-head">
-              <span>Дальше в номере</span>
-              {heroLead === 'texts' ? (
-                <a href="#texts">
-                  Все {texts.length} публикаций <Arrow />
-                </a>
-              ) : (
-                <a href="#tools">
-                  Все {tools.length} инструмента <Arrow />
-                </a>
-              )}
-            </div>
-            {heroLead === 'texts'
-              ? texts.slice(0, 3).map((text, index) => (
-                  <a
-                    className="teaser"
-                    href={text.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    key={text.href}
-                  >
-                    <span className="num">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="title">{text.title}</span>
-                    <span className="src">{text.source}</span>
-                    <span className="views">
-                      {text.views.replace(' просмотров', '')}
-                    </span>
-                  </a>
-                ))
-              : tools.slice(0, 3).map((tool, index) => (
-                  <a
-                    className="teaser"
-                    href={tool.href ?? '#tools'}
-                    {...(tool.href
-                      ? { target: '_blank', rel: 'noreferrer' }
-                      : {})}
-                    key={tool.name}
-                  >
-                    <span className="num">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="title">{tool.name}</span>
-                    <span className="src">{tool.stack.join(' · ')}</span>
-                    <span className="views views--effect">
-                      <ArrowText text={tool.effect} />
-                    </span>
-                  </a>
-                ))}
-          </div>
+          <p className="statement-status">{profile.availability}</p>
         </div>
+
+        <a
+          className={`proof${lead.kind === 'tool' ? ' proof--tool' : ''}`}
+          href={lead.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="proof-mast">
+            <span>{lead.source}</span>
+            <span>{lead.kind === 'text' ? 'лонгрид' : 'инструмент'}</span>
+          </span>
+          <span className="proof-rule" aria-hidden="true" />
+          <span className="proof-title">{lead.title}</span>
+          <span className="proof-bottom">
+            <span className="proof-value">{lead.value}</span>
+            <span className="proof-caption">
+              {lead.kind === 'text' ? 'просмотров' : lead.meta}
+            </span>
+          </span>
+          <span className="proof-open">
+            открыть
+            <Arrow />
+          </span>
+        </a>
       </div>
     </section>
   )

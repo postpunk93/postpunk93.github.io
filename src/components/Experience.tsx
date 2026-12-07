@@ -1,26 +1,31 @@
-import { useSite, useSection } from '../content/context'
-import { Section } from './Section'
+import { useSection, useSite } from '../content/context'
 
 export function Experience() {
-  const { id, folio, title, note } = useSection('experience')
+  const { id, title, note } = useSection('experience')
   const { experience } = useSite()
 
   return (
-    <Section id={id} folio={folio} title={title} note={note}>
-      <div className="exp">
+    <section
+      id={id}
+      className="sheet sheet--experience"
+      aria-labelledby="experience-title"
+    >
+      <header className="sheet-head">
+        <h2 id="experience-title">{title}</h2>
+        <p>{note}</p>
+      </header>
+
+      <div className="cv">
         {experience.map((item) => (
-          <div className="exp-row" key={item.company}>
-            <div className="exp-meta">
-              <p className="exp-period">{item.period}</p>
-              <p className="exp-place">{item.company}</p>
+          <article className="cv-row" key={item.title}>
+            <p className="cv-period">{item.period}</p>
+            <div className="cv-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </div>
-            <div>
-              <h3 className="exp-role">{item.role}</h3>
-              <p className="exp-summary">{item.summary}</p>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
-    </Section>
+    </section>
   )
 }

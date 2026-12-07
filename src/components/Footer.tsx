@@ -1,23 +1,22 @@
-import { editionDate, editionYear } from '../content'
+import { editionYear } from '../content'
 import { useSite } from '../content/context'
 
 export function Footer() {
-  const { profile } = useSite()
+  const { profile, edition } = useSite()
+  const other = edition === 'editor' ? '/ai/' : '/'
+  const otherLabel =
+    edition === 'editor' ? 'версия для AI' : 'версия для контента'
 
   return (
-    <footer className="footer">
-      <div className="sheet footer-inner">
-        <p>
-          © {editionYear} {profile.name}
-        </p>
-        <p>
-          Личное портфолио · обновлено {editionDate} · набрано PT Serif, Golos
-          Text, PT Mono
-        </p>
-        <a className="to-top" href="#top">
-          Наверх ↑
-        </a>
-      </div>
+    <footer className="foot">
+      <p>
+        {profile.name} · {editionYear} · {profile.location}
+      </p>
+      <p className="foot-side">
+        <a href={other}>{otherLabel}</a>
+        <span aria-hidden="true">·</span>
+        <a href="#top">наверх</a>
+      </p>
     </footer>
   )
 }

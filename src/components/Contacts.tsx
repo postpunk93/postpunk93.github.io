@@ -1,49 +1,44 @@
-import { useSite, useSection } from '../content/context'
+import { useSection, useSite } from '../content/context'
 import { Arrow } from './Arrow'
-import { Section } from './Section'
 
 export function Contacts() {
-  const { id, folio, title, note } = useSection('contacts')
-  const { contacts, profile } = useSite()
+  const { id } = useSection('contacts')
+  const { contacts, profile, crossLink } = useSite()
   const telegram = contacts.find((contact) => contact.label === 'Telegram')
-  const others = contacts.filter((contact) => contact.label !== 'Telegram')
+  const email = contacts.find((contact) => contact.label === 'Почта')
 
   return (
-    <Section id={id} folio={folio} title={title} note={note}>
-      <div className="contacts-grid">
-        <div>
-          <p className="contacts-lead">Быстрее всего — в Telegram.</p>
-          {telegram ? (
-            <a
-              className="contact-handle"
-              href={telegram.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {telegram.value}
-              <Arrow className="contact-arrow" />
-            </a>
-          ) : null}
-          <p className="contact-note">{profile.availability}</p>
-        </div>
+    <section id={id} className="card" aria-labelledby="contacts-title">
+      <h2 id="contacts-title" className="card-title">
+        Написать в Telegram
+      </h2>
 
-        <div className="contact-rows">
-          {others.map((contact) => (
-            <div className="contact-row" key={contact.href}>
-              <span className="contact-label">{contact.label}</span>
-              <a
-                className="contact-value"
-                href={contact.href}
-                {...(contact.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noreferrer' }
-                  : {})}
-              >
-                {contact.value}
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Section>
+      {telegram ? (
+        <a
+          className="card-handle"
+          href={telegram.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {telegram.value}
+          <Arrow />
+        </a>
+      ) : null}
+
+      {email ? (
+        <a className="card-mail" href={email.href}>
+          {email.value}
+        </a>
+      ) : null}
+
+      <p className="card-status">
+        {profile.location} · {profile.availability}
+      </p>
+
+      <p className="card-cross">
+        {crossLink.intro}{' '}
+        <a href={crossLink.href}>{crossLink.label}</a>
+      </p>
+    </section>
   )
 }
