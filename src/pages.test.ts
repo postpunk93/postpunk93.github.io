@@ -26,10 +26,11 @@ describe('pages', () => {
     expect(editor).not.toContain('AI-автоматизатор.')
   })
 
-  it('красит системную строку в цвет коврика', () => {
-    for (const html of [editor, automation]) {
-      expect(html).toContain('content="#3b5641"')
-    }
+  it('красит системную строку в цвет коврика версии', () => {
+    expect(editor).toContain('content="#3b5641"')
+    expect(editor).not.toContain('content="#2c3a46"')
+    expect(automation).toContain('content="#2c3a46"')
+    expect(automation).not.toContain('content="#3b5641"')
   })
 
   it('не тащит скрипт тем и грузит общий код из корня', () => {
@@ -37,7 +38,15 @@ describe('pages', () => {
       expect(html).not.toContain('localStorage')
       expect(html).not.toContain('data-theme')
       expect(html).toContain('src="/src/main.tsx"')
-      expect(html).toContain('href="/favicon.svg"')
     }
+  })
+
+  it('раздаёт каждой версии свою иконку', () => {
+    expect(editor).toContain('href="/favicon.svg"')
+    expect(editor).not.toContain('href="/favicon-ai.svg"')
+    expect(automation).toContain('href="/favicon-ai.svg"')
+    expect(automation).not.toContain('href="/favicon.svg"')
+    expect(read('../public/favicon.svg')).toContain('#3b5641')
+    expect(read('../public/favicon-ai.svg')).toContain('#2c3a46')
   })
 })

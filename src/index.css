@@ -60,11 +60,13 @@
   --grid-strong: rgba(242, 236, 219, 0.12);
   --paper: #f2ecdb;
   --paper-2: #e9e2cd;
+  --photo-stock: #fbf7ea;
   --ink: #17180f;
   --ink-soft: #4b4c3d;
   --pencil: #676454;
-  --red: #c8402c;
-  --red-deep: #a83224;
+  --mark: #c8402c;
+  --mark-deep: #a83224;
+  --mark-wash: rgba(200, 64, 44, 0.055);
   --chalk: #f0ebdb;
   --chalk-soft: #c9ceb8;
   --shadow: 0 24px 38px -24px rgba(6, 14, 9, 0.75);
@@ -73,6 +75,20 @@
   --sans: "Golos Text", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", "Liberation Mono", monospace;
   color-scheme: light;
+}
+
+/* Вторая роль — второй стол: та же бумага, другой коврик и другие чернила. */
+html[data-edition="automation"] {
+  --mat: #2c3a46;
+  --mat-deep: #23303a;
+  --grid: rgba(226, 236, 243, 0.055);
+  --grid-strong: rgba(226, 236, 243, 0.11);
+  --mark: #35618c;
+  --mark-deep: #2b5478;
+  --mark-wash: rgba(53, 97, 140, 0.07);
+  --chalk-soft: #c3ccd3;
+  --shadow: 0 24px 38px -24px rgba(8, 14, 20, 0.75);
+  --shadow-lift: 0 34px 54px -28px rgba(8, 14, 20, 0.8);
 }
 
 *,
@@ -112,7 +128,7 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  caret-color: var(--red);
+  caret-color: var(--mark);
 }
 
 body::before {
@@ -134,8 +150,17 @@ body::before {
 }
 
 ::selection {
-  background: var(--deep-red);
+  background: var(--mark-deep);
   color: var(--chalk);
+}
+
+/* На коврике и визитке метка сливается с фоном: там выделяет сама бумага. */
+.mast ::selection,
+.foot ::selection,
+.card ::selection,
+.cta ::selection {
+  background: var(--chalk);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -204,7 +229,7 @@ svg {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--red);
+  background: var(--mark);
   transform-origin: top;
 }
 
@@ -267,11 +292,11 @@ svg {
 }
 .mast-nav a:hover {
   color: var(--chalk);
-  border-bottom: 1px solid var(--red);
+  border-bottom: 1px solid var(--mark);
 }
 .mast-nav a[aria-current="page"] {
   color: var(--chalk);
-  border-bottom: 1px solid var(--red);
+  border-bottom: 1px solid var(--mark);
 }
 
 /* ---------- page grid ---------- */
@@ -303,7 +328,7 @@ main {
 
 .photo {
   grid-column: 1 / span 3;
-  background: #fbf7ea;
+  background: var(--photo-stock);
   padding: 13px 13px 0;
   box-shadow: var(--shadow);
   rotate: -0.7deg;
@@ -357,11 +382,11 @@ main {
   display: none;
   margin-top: 18px;
   padding-top: 6px;
-  border-top: 2px solid var(--red);
+  border-top: 2px solid var(--mark);
   font: 500 10px/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .statement-note b {
   font-weight: 700;
@@ -377,7 +402,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  background: var(--red-deep);
+  background: var(--mark-deep);
   color: var(--chalk);
   padding: 13px 16px;
   font: 600 10.5px/1 var(--mono);
@@ -405,11 +430,11 @@ main {
 .statement-mail {
   font: 500 11.5px/1.4 var(--mono);
   color: var(--ink-soft);
-  border-bottom: 1px solid var(--red);
+  border-bottom: 1px solid var(--mark);
   padding-bottom: 2px;
 }
 .statement-mail:hover {
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .statement-status {
   margin-top: 20px;
@@ -491,7 +516,7 @@ main {
   font: 500 9.5px/1 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .proof-open svg {
   width: 18px;
@@ -586,15 +611,15 @@ main {
   transition: background-color 150ms ease;
 }
 .ledger-row:hover {
-  background: rgba(200, 64, 44, 0.055);
+  background: var(--mark-wash);
 }
 .ledger-row:focus-visible {
-  outline-color: var(--red-deep);
+  outline-color: var(--mark-deep);
   outline-offset: -2px;
 }
 .ledger-no {
   font: 500 9.5px/1.7 var(--mono);
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .ledger-body {
   min-width: 0;
@@ -640,7 +665,7 @@ main {
 .ledger-arrow {
   align-self: center;
   width: 16px;
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .ledger-row:hover .ledger-arrow {
   translate: 2px 0;
@@ -671,7 +696,7 @@ main {
 }
 .step-no {
   font: 500 9.5px/1.5 var(--mono);
-  color: var(--red-deep);
+  color: var(--mark-deep);
 }
 .step-body h3 {
   font: 600 0.98rem/1.2 var(--serif);
@@ -723,7 +748,7 @@ main {
 .card {
   grid-column: 8 / span 5;
   align-self: start;
-  background: var(--red-deep);
+  background: var(--mark-deep);
   color: var(--chalk);
   padding: 34px 36px 30px;
   box-shadow: var(--shadow);
@@ -822,7 +847,7 @@ main {
 }
 .foot a:hover {
   color: var(--chalk);
-  border-bottom: 1px solid var(--red);
+  border-bottom: 1px solid var(--mark);
 }
 
 /* ---------- motion ---------- */
