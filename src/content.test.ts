@@ -198,7 +198,7 @@ describe('content', () => {
       '8 лет веб-разработки · 2 года в редактуре',
     )
     expect(editor.experience[1].text).toBe(
-      'Сайты на WordPress и Yii2. Поэтому с инженерами и разработчиками говорю на одном языке.',
+      'Разрабатывал сайты на WordPress и простые приложения на Yii2.',
     )
     expect(automation.sections.experience.note).toBe(
       '8 лет веб-разработки · 2 года в редактуре',

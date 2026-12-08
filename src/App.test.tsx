@@ -54,7 +54,7 @@ describe('App', () => {
     expect(screen.queryByText('Срок зависит от задачи')).not.toBeInTheDocument()
     expect(document.querySelector('#process .sheet-head p')).not.toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: 'Версия для AI-автоматизации' }),
+      screen.getByRole('link', { name: 'Открыть портфолио' }),
     ).toHaveAttribute('href', '/ai/')
   })
 
