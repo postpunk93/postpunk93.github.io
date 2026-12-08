@@ -48,7 +48,7 @@ describe('App', () => {
     expect(screen.getByText('Показатели на 7 декабря 2026')).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Короткая CEO-статья — 1–2 дня. Лонгрид с интервью — около недели. Точный срок зависит от задачи и объёма материала.',
+        'Сначала оцениваю тему, объём и материалы. Срок и этапы согласуем до начала работы.',
       ),
     ).toBeInTheDocument()
     expect(screen.queryByText('Срок зависит от задачи')).not.toBeInTheDocument()
@@ -117,10 +117,12 @@ describe('App', () => {
       screen.getByRole('heading', { level: 2, name: 'Что внедрил' }),
     ).toBeInTheDocument()
     expect(screen.getAllByText('article-layout').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('8 площадок').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Автовёрстка').length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('link', { name: 'Версия для контента' }),
+      screen.getByRole('link', { name: 'Открыть портфолио' }),
     ).toHaveAttribute('href', '/')
+    expect(screen.getByText('Черновой таймлайн')).toBeInTheDocument()
+    expect(screen.getByText('Снял рутину')).toBeInTheDocument()
     expect(document.querySelector('#works')).not.toBeNull()
   })
 
@@ -136,15 +138,13 @@ describe('App', () => {
   it('places the automation lead summary in the proof, not its Works row', () => {
     render(<App edition="automation" />)
 
-    const summary =
-      'Раскладывает статью на восемь площадок: VC, DTF, Пикабу, Хабр, Смартлаб, Дзен, ЖЖ и WordPress. Коллега пишет «разложи статью» и получает черновики без кода.'
     const proof = document.querySelector('.proof')
     const firstWorkRow = document.querySelector('.ledger-row')
 
     expect(proof).not.toBeNull()
     expect(firstWorkRow).not.toBeNull()
-    expect(within(proof as HTMLElement).getByText(summary)).toBeInTheDocument()
-    expect(within(firstWorkRow as HTMLElement).queryByText(summary)).not.toBeInTheDocument()
+    expect(within(proof as HTMLElement).getByText(/Google Doc/)).toBeInTheDocument()
+    expect(within(firstWorkRow as HTMLElement).queryByText(/Google Doc/)).not.toBeInTheDocument()
   })
 
   it('keeps secondary automation summaries and separates projects from experience', () => {

@@ -98,9 +98,9 @@ describe('content', () => {
     ])
     expect(tools).toHaveLength(3)
     expect(tools.map((tool) => tool.value)).toEqual([
-      '8 площадок',
-      'Сценарий → черновой таймлайн',
-      'Поиск → отбор → черновики откликов',
+      'Автовёрстка',
+      'Черновой таймлайн',
+      'Снял рутину',
     ])
     expect(tools.map((tool) => tool.meta)).toEqual([
       'Python · Playwright',
@@ -157,13 +157,10 @@ describe('content', () => {
     expect(automation.process.steps).toHaveLength(4)
     expect(editor.process.note).toContain('Нейросеть')
     expect(automation.process.note).toContain('Claude Code')
-    expect(editor.process.lead).toContain('Лонгрид с интервью')
-    expect(editor.process.lead).toContain('Короткая CEO-статья')
-    expect(editor.process.lead).not.toContain('Одна статья занимает')
-    expect(editor.process.lead).not.toContain('согласованием')
     expect(editor.process.lead).toBe(
-      'Короткая CEO-статья — 1–2 дня. Лонгрид с интервью — около недели. Точный срок зависит от задачи и объёма материала.',
+      'Сначала оцениваю тему, объём и материалы. Срок и этапы согласуем до начала работы.',
     )
+    expect(editor.process.lead).not.toMatch(/\d+\s*(день|дня|дней|недел)/)
 
     expect(editor.process.steps.map(({ title }) => title)).toEqual([
       'Разбираюсь в теме',
@@ -180,7 +177,7 @@ describe('content', () => {
     expect(processText).toContain('Дистрибуция — отдельный этап')
     expect(processText).not.toContain('заказчиком')
     expect(processText).not.toContain('главред')
-    expect(editor.process.note).toContain('факты сверяю с экспертом')
+    expect(editor.process.note).toContain('проверка фактов остается за мной')
     expect(editor.process.note).not.toContain('проверку фактов делаю сам')
   })
 
@@ -190,12 +187,12 @@ describe('content', () => {
       ['Фриланс-разработчик', '2016—2024'],
     ])
     expect(automation.experience.map(({ period }) => period)).toEqual([
-      '2016—2024',
       '2024—2026',
+      '2016—2024',
     ])
     expect(automation.experience.map(({ title }) => title)).toEqual([
-      'Веб-разработчик',
       'Шеф-редактор',
+      'Веб-разработчик',
     ])
     expect(editor.sections.experience.note).toBe(
       '8 лет веб-разработки · 2 года в редактуре',

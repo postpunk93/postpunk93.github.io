@@ -90,7 +90,7 @@ export const tools: Work[] = [
   {
     title: 'article-layout',
     source: 'GitHub',
-    value: '8 площадок',
+    value: 'Автовёрстка',
     meta: 'Python · Playwright',
     summary:
       'Верстаетс статью из Google Doc на площадки: VC, DTF, Пикабу, Хабр, Смартлаб, Дзен, ЖЖ и WordPress. Коллега пишет «сверстай статью» и получает черновики.',
@@ -100,7 +100,7 @@ export const tools: Work[] = [
   {
     title: 'video-factory',
     source: 'GitHub',
-    value: 'Сценарий → черновой таймлайн',
+    value: 'Черновой таймлайн',
     meta: 'Python · ffmpeg · Claude',
     summary:
       'По сценарию собирает нужные фрагменты интервью, убирает паузы и словесный мусор и выдаёт черновой таймлайн для DaVinci Resolve. Монтажёр вручную добавляет графику и доводит видео.',
@@ -110,7 +110,7 @@ export const tools: Work[] = [
   {
     title: 'vacancy-hunter',
     source: 'GitHub',
-    value: 'Поиск → отбор → черновики откликов',
+    value: 'Снял рутину',
     meta: 'Python · SQLite',
     summary:
       'Собирает вакансии, выбирает подходящие по моему профилю и готовит черновики откликов. Вычитываю и отправляю отклики сам.',
