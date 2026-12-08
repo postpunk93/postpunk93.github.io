@@ -10,7 +10,7 @@ export function Contacts() {
   return (
     <section id={id} className="card" aria-labelledby="contacts-title">
       <h2 id="contacts-title" className="card-title">
-        Написать в Telegram
+        Напишите мне
       </h2>
 
       {telegram ? (

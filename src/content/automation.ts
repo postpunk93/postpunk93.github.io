@@ -13,7 +13,7 @@ export const automation: SiteContent = {
   lead: tools[0],
   works: tools,
   worksFoot:
-    'Все три — публичные репозитории с тестами и историей коммитов. article-layout и video-factory запускают нетехнические коллеги.',
+    'Все инструменты используют коллеги без технического бэкграунда',
   process: {
     steps: [
       {
@@ -22,29 +22,29 @@ export const automation: SiteContent = {
       },
       {
         title: 'Собираю инструмент',
-        text: 'Первая версия решает мою собственную задачу: так видно, работает он или нет.',
+        text: '',
       },
       {
         title: 'Проверяю на реальных данных',
         text: 'Смотрю результат, правлю и прогоняю снова.',
       },
       {
-        title: 'Передаю человеку без кода',
+        title: 'Передаю пользователю',
         text: 'Понятный запуск, понятные ошибки, короткая инструкция.',
       },
     ],
-    note: 'Стек: Claude Code и Claude API, Python, Playwright, SQLite, Docker, REST API и вебхуки, Telegram Bot API. n8n и Make — на уровне простых сценариев.',
+    note: 'Стек: Claude Code, Python, Playwright, SQLite, Docker, REST API и вебхуки, Telegram Bot API. n8n и Make — на уровне простых сценариев.',
   },
   experience: [
     {
-      title: 'Веб-разработчик',
-      period: '2016—2024',
-      text: 'Фриланс на PHP и Yii2.',
-    },
-    {
       title: 'Шеф-редактор',
       period: '2024—2026',
-      text: 'Агентство контент-маркетинга. Инструменты появились там, из ежедневной редакционной работы.',
+      text: 'Автоматизировал редакционные процессы в агентстве контент-маркетинга.',
+    },    
+    {
+      title: 'Веб-разработчик',
+      period: '2016—2024',
+      text: 'Разрабатывал сайты на Wordpress и Yii2.',
     },
   ],
   contacts,
@@ -58,7 +58,7 @@ export const automation: SiteContent = {
     contacts: { title: 'Контакты' },
   },
   crossLink: {
-    label: 'Версия для контента',
+    label: 'Открыть портфолио',
     intro: 'Нужен автор лонгридов для IT и B2B?',
     href: '/',
   },
