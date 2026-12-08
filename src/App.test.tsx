@@ -39,12 +39,26 @@ describe('App', () => {
     expect(
       screen.getByRole('link', { name: /Написать в Telegram/ }),
     ).toHaveAttribute('href', 'https://t.me/protopunk70')
+    expect(screen.getByText('Рассматриваю удалённую работу')).toBeInTheDocument()
+    expect(screen.getAllByText('Александр Кузакин')).toHaveLength(1)
+    expect(screen.queryByText(/Томск|UTC\+7/)).not.toBeInTheDocument()
+    expect(document.querySelector('.photo figcaption')).not.toBeInTheDocument()
+    expect(document.querySelector('.mast-mid')).not.toBeInTheDocument()
+    expect(document.querySelector('.card-status')).not.toBeInTheDocument()
+    expect(screen.getByText('Показатели на 7 декабря 2026')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Короткая CEO-статья — 1–2 дня. Лонгрид с интервью — около недели. Точный срок зависит от задачи и объёма материала.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Срок зависит от задачи')).not.toBeInTheDocument()
+    expect(document.querySelector('#process .sheet-head p')).not.toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: 'Версия для AI-автоматизации' }),
     ).toHaveAttribute('href', '/ai/')
   })
 
-  it('рендерит восемь публикаций с форматом, задачей и счётчиком', () => {
+  it('рендерит восемь публикаций с форматом, задачей и охватом', () => {
     render(<App />)
 
     const rows = Array.from(document.querySelectorAll('.ledger-row'))
@@ -56,27 +70,26 @@ describe('App', () => {
     )
 
     expect(rows).toHaveLength(8)
-    expect(screen.getByText('Показатель')).toBeInTheDocument()
+    expect(screen.getByText('Охват')).toBeInTheDocument()
 
     const expectedRows = [
-      ['https://habr.com/ru/companies/moysklad/articles/885052/', '161K', 'Охват и читатели'],
-      ['https://habr.com/ru/companies/moysklad/articles/957176/', '128K', 'Охват и читатели'],
-      ['https://habr.com/ru/companies/grangroup/articles/862006/', '111K', 'Охват и читатели'],
-      ['https://habr.com/ru/companies/grangroup/articles/1016702/', '29K', 'Охват и читатели'],
-      ['https://habr.com/ru/companies/polzaai/articles/1067314/', '8.5K', 'Охват и читатели'],
-      ['https://vc.ru/services/1891348-kuda-razmestit-video-na-sayte-bez-youtube-i-vk', '9.7K', 'Счётчик страницы'],
-      ['https://vc.ru/video/1810237-kak-zapustit-sportivnuyu-translyaciyu-samomu-i-zarabotat', '7.6K', 'Счётчик страницы'],
-      ['https://vc.ru/video/1732353-chem-zamenit-youtube-v-rossii-15-variantov-dlya-avtorov-i-biznesa', '22K', 'Счётчик страницы'],
+      ['https://habr.com/ru/companies/moysklad/articles/885052/', '161K'],
+      ['https://habr.com/ru/companies/moysklad/articles/957176/', '128K'],
+      ['https://habr.com/ru/companies/grangroup/articles/862006/', '111K'],
+      ['https://habr.com/ru/companies/grangroup/articles/1016702/', '29K'],
+      ['https://habr.com/ru/companies/polzaai/articles/1067314/', '8.5K'],
+      ['https://vc.ru/services/1891348-kuda-razmestit-video-na-sayte-bez-youtube-i-vk', '9.7K'],
+      ['https://vc.ru/video/1810237-kak-zapustit-sportivnuyu-translyaciyu-samomu-i-zarabotat', '7.6K'],
+      ['https://vc.ru/video/1732353-chem-zamenit-youtube-v-rossii-15-variantov-dlya-avtorov-i-biznesa', '22K'],
     ]
 
-    for (const [href, value, metricLabel] of expectedRows) {
+    for (const [href, value] of expectedRows) {
       const row = document.querySelector(`.ledger-row[href="${href}"]`)
 
       expect(row).not.toBeNull()
       expect(within(row as HTMLElement).getByText(value)).toBeInTheDocument()
-      expect(
-        within(row as HTMLElement).getByText(metricLabel),
-      ).toBeInTheDocument()
+      expect(row?.querySelector('.ledger-unit')).toBeNull()
+      expect(row).toHaveAccessibleName(new RegExp(`Охват: ${value}`))
     }
 
     expect(leadRow).not.toBeNull()
@@ -87,17 +100,11 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(within(leadRow as HTMLElement).getByText('Регистрации')).toBeInTheDocument()
     expect(within(leadRow as HTMLElement).getByText('161K')).toBeInTheDocument()
-    expect(
-      within(leadRow as HTMLElement).getByText('Охват и читатели'),
-    ).toBeInTheDocument()
 
     expect(vcRow).not.toBeNull()
     expect(within(vcRow as HTMLElement).getByText('SEO-статья')).toBeInTheDocument()
     expect(within(vcRow as HTMLElement).getByText('Регистрации')).toBeInTheDocument()
     expect(within(vcRow as HTMLElement).getByText('9.7K')).toBeInTheDocument()
-    expect(
-      within(vcRow as HTMLElement).getByText('Счётчик страницы'),
-    ).toBeInTheDocument()
   })
 
   it('в версии автоматизатора показывает инструменты', () => {
@@ -149,8 +156,8 @@ describe('App', () => {
       ),
     ).toBeInTheDocument()
     expect(screen.queryByText('Три репозитория на GitHub')).not.toBeInTheDocument()
-    expect(screen.getByText('Восемь лет веб-разработки')).toBeInTheDocument()
-    expect(screen.getByText('Два года шеф-редактором')).toBeInTheDocument()
+    expect(screen.getByText('Веб-разработчик')).toBeInTheDocument()
+    expect(screen.getByText('Шеф-редактор')).toBeInTheDocument()
   })
 
   it('keeps the automation experience note focused on career history', () => {
@@ -160,7 +167,9 @@ describe('App', () => {
 
     expect(experience).not.toBeNull()
     expect(
-      within(experience as HTMLElement).getByText('веб · редакция'),
+      within(experience as HTMLElement).getByText(
+        '8 лет веб-разработки · 2 года в редактуре',
+      ),
     ).toBeInTheDocument()
     expect(
       within(experience as HTMLElement).queryByText(/репозитории/),
@@ -174,6 +183,22 @@ describe('App', () => {
       screen.getByRole('img', { name: /Александр Кузакин/ }),
     ).toHaveAttribute('src', '/portrait.png')
     expect(screen.getAllByText(/161K/).length).toBeGreaterThan(0)
+  })
+
+  it('removes redundant copy from the automation edition', () => {
+    render(<App edition="automation" />)
+
+    expect(screen.getByText('Рассматриваю удалённую работу')).toBeInTheDocument()
+    expect(screen.getAllByText('Александр Кузакин')).toHaveLength(1)
+    expect(screen.queryByText(/Томск|UTC\+7/)).not.toBeInTheDocument()
+    expect(document.querySelector('.photo figcaption')).not.toBeInTheDocument()
+    expect(document.querySelector('.mast-mid')).not.toBeInTheDocument()
+    expect(document.querySelector('.card-status')).not.toBeInTheDocument()
+    expect(document.querySelector('#works .sheet-head p')).not.toBeInTheDocument()
+    expect(document.querySelector('#process .sheet-head p')).not.toBeInTheDocument()
+    expect(
+      screen.getByText('8 лет веб-разработки · 2 года в редактуре'),
+    ).toBeInTheDocument()
   })
 
   it('показывает в первом экране формат и показатель ведущей статьи', () => {

@@ -14,8 +14,6 @@ export type {
   SiteContent,
   Work,
 } from './types'
-export { editionYear } from './shared'
-
 export const editions: Record<Edition, SiteContent> = { editor, automation }
 
 export function contentFor(edition: Edition): SiteContent {

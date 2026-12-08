@@ -4,13 +4,13 @@ import { Arrow } from './Arrow'
 export function Works() {
   const { id, title, note } = useSection('works')
   const { lead, works, worksFoot } = useSite()
-  const valueLabel = works[0]?.kind === 'tool' ? 'Результат' : 'Показатель'
+  const valueLabel = works[0]?.kind === 'tool' ? 'Результат' : 'Охват'
 
   return (
     <section id={id} className="sheet sheet--works" aria-labelledby="works-title">
       <header className="sheet-head">
         <h2 id="works-title">{title}</h2>
-        <p>{note}</p>
+        {note ? <p>{note}</p> : null}
       </header>
 
       <div className="ledger">
@@ -50,10 +50,10 @@ export function Works() {
             </span>
             <span className="ledger-source">{work.source}</span>
             <span className="ledger-value">
-              {work.value}
-              {work.metricLabel ? (
-                <span className="ledger-unit">{work.metricLabel}</span>
-              ) : null}
+              <span aria-hidden="true">{work.value}</span>
+              <span className="ledger-value-label">
+                {valueLabel}: {work.value}
+              </span>
             </span>
             <Arrow className="ledger-arrow" />
           </a>

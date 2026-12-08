@@ -3,7 +3,7 @@ import { Arrow } from './Arrow'
 
 export function Contacts() {
   const { id } = useSection('contacts')
-  const { contacts, profile, crossLink } = useSite()
+  const { contacts, crossLink } = useSite()
   const telegram = contacts.find((contact) => contact.label === 'Telegram')
   const email = contacts.find((contact) => contact.label === 'Почта')
 
@@ -30,10 +30,6 @@ export function Contacts() {
           {email.value}
         </a>
       ) : null}
-
-      <p className="card-status">
-        {profile.location} · {profile.availability}
-      </p>
 
       <p className="card-cross">
         {crossLink.intro}{' '}

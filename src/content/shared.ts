@@ -2,10 +2,6 @@ import type { Contact, Work } from './types'
 
 export const profileName = 'Александр Кузакин'
 
-export const profileLocation = 'Томск · UTC+7'
-
-export const editionYear = new Date().getFullYear()
-
 // Публичные публикации с текущими показателями площадок. Компании-заказчики в тексте не называются.
 export const texts: Work[] = [
   {

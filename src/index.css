@@ -278,9 +278,6 @@ svg {
 .mast-name:hover {
   color: var(--paper);
 }
-.mast-mid {
-  color: var(--chalk-soft);
-}
 .mast-nav {
   display: flex;
   gap: 10px;
@@ -329,7 +326,7 @@ main {
 .photo {
   grid-column: 1 / span 3;
   background: var(--photo-stock);
-  padding: 13px 13px 0;
+  padding: 13px;
   box-shadow: var(--shadow);
   rotate: -0.7deg;
 }
@@ -339,20 +336,6 @@ main {
   object-fit: cover;
   filter: grayscale(1) contrast(1.04);
 }
-.photo figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 1px 12px;
-  font: 500 9px/1.35 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--pencil);
-}
-.photo figcaption span:last-child {
-  text-align: right;
-}
-
 /* ---------- statement sheet ---------- */
 
 .statement {
@@ -666,6 +649,17 @@ main {
   white-space: nowrap;
   letter-spacing: -0.01em;
 }
+.ledger-value-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .ledger-row--tool .ledger-value {
   white-space: normal;
 }
@@ -864,6 +858,7 @@ main {
 .foot-side {
   display: flex;
   gap: 8px;
+  margin-left: auto;
   white-space: nowrap;
 }
 .foot a {
@@ -999,9 +994,6 @@ main {
   .mast::after {
     margin-inline: -20px;
   }
-  .mast-mid {
-    display: none;
-  }
   main {
     width: calc(100% - 32px);
     grid-template-columns: minmax(0, 1fr);
@@ -1021,13 +1013,6 @@ main {
   .photo {
     max-width: 172px;
     rotate: -0.5deg;
-  }
-  .photo figcaption {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .photo figcaption span:last-child {
-    text-align: left;
   }
   .statement {
     padding: 24px 22px 22px;
@@ -1129,6 +1114,9 @@ main {
     margin-top: 56px;
     flex-direction: column;
     gap: 8px;
+  }
+  .foot-side {
+    margin-left: 0;
   }
 }
 

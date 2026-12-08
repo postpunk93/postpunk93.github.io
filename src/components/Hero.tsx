@@ -16,10 +16,6 @@ export function Hero() {
             width={600}
             height={800}
           />
-          <figcaption>
-            <span>{profile.name}</span>
-            <span>{profile.location}</span>
-          </figcaption>
         </figure>
 
         <div className="statement">

@@ -19,6 +19,7 @@ describe('pages', () => {
     expect(editor).not.toContain('Четыре лонгрида в месяц')
     expect(editor).not.toContain('141 тыс.')
     expect(editor).not.toContain('SaaS')
+    expect(editor).not.toContain('Томск')
   })
 
   it('использует актуальные метаданные версии автоматизатора', () => {
@@ -32,6 +33,7 @@ describe('pages', () => {
     )
     expect(automation).not.toContain('4 ч → 10 мин')
     expect(automation).not.toContain('10 минут вместо четырёх часов')
+    expect(automation).not.toContain('Томск')
   })
 
   it('красит системную строку в цвет коврика версии', () => {

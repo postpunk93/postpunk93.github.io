@@ -1,4 +1,4 @@
-import { contacts, profileLocation, profileName, tools } from './shared'
+import { contacts, profileName, tools } from './shared'
 import type { SiteContent } from './types'
 
 export const automation: SiteContent = {
@@ -6,8 +6,7 @@ export const automation: SiteContent = {
   profile: {
     name: profileName,
     role: 'AI-автоматизатор',
-    location: profileLocation,
-    availability: 'Открыт к роли AI-автоматизатора · удалённо',
+    availability: 'Рассматриваю удалённую работу',
   },
   headline: ['AI-', 'автоматизатор'],
   deck: 'Наблюдаю за работой команды, нахожу повторяющиеся задачи и собираю для них инструменты. Проверяю их вместе с коллегами, которые будут ими пользоваться.',
@@ -38,22 +37,25 @@ export const automation: SiteContent = {
   },
   experience: [
     {
-      title: 'Восемь лет веб-разработки',
+      title: 'Веб-разработчик',
       period: '2016—2024',
       text: 'Фриланс на PHP и Yii2.',
     },
     {
-      title: 'Два года шеф-редактором',
+      title: 'Шеф-редактор',
       period: '2024—2026',
       text: 'Агентство контент-маркетинга. Инструменты появились там, из ежедневной редакционной работы.',
     },
   ],
   contacts,
   sections: {
-    works: { title: 'Что внедрил', note: '3 инструмента · 3 репозитория' },
-    process: { title: 'Как работаю', note: 'прототип → продакшен' },
-    experience: { title: 'Опыт', note: 'веб · редакция' },
-    contacts: { title: 'Контакты', note: 'Томск · удалённо' },
+    works: { title: 'Что внедрил' },
+    process: { title: 'Как работаю' },
+    experience: {
+      title: 'Опыт',
+      note: '8 лет веб-разработки · 2 года в редактуре',
+    },
+    contacts: { title: 'Контакты' },
   },
   crossLink: {
     label: 'Версия для контента',

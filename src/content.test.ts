@@ -118,8 +118,11 @@ describe('content', () => {
     )
     expect(editor.sections.works).toEqual({
       title: 'Публикации',
-      note: 'Счётчики на 7 декабря 2026',
+      note: 'Показатели на 7 декабря 2026',
     })
+    expect(editor.sections.process.note).toBeUndefined()
+    expect(automation.sections.works.note).toBeUndefined()
+    expect(automation.sections.process.note).toBeUndefined()
     expect(editor.worksFoot).toBeUndefined()
     expect(automation.deck).toBe(
       'Наблюдаю за работой команды, нахожу повторяющиеся задачи и собираю для них инструменты. Проверяю их вместе с коллегами, которые будут ими пользоваться.',
@@ -149,15 +152,36 @@ describe('content', () => {
     expect(automation.crossLink.href).toBe('/')
   })
 
-  it('описывает процесс на пять и четыре шага', () => {
+  it('описывает редакторский процесс с интервью и исследованием', () => {
     expect(editor.process.steps).toHaveLength(5)
     expect(automation.process.steps).toHaveLength(4)
     expect(editor.process.note).toContain('Нейросеть')
     expect(automation.process.note).toContain('Claude Code')
-    expect(editor.process.lead).toContain('Сложный цикл с интервью и согласованием')
-    expect(editor.process.lead).toContain('короткая CEO-статья')
+    expect(editor.process.lead).toContain('Лонгрид с интервью')
+    expect(editor.process.lead).toContain('Короткая CEO-статья')
     expect(editor.process.lead).not.toContain('Одна статья занимает')
-    expect(editor.sections.process.note).not.toContain('неделя на статью')
+    expect(editor.process.lead).not.toContain('согласованием')
+    expect(editor.process.lead).toBe(
+      'Короткая CEO-статья — 1–2 дня. Лонгрид с интервью — около недели. Точный срок зависит от задачи и объёма материала.',
+    )
+
+    expect(editor.process.steps.map(({ title }) => title)).toEqual([
+      'Разбираюсь в теме',
+      'Собираю материал',
+      'Собираю структуру и пишу',
+      'Сверяю факты',
+      'Работаю над выпуском',
+    ])
+    const processText = editor.process.steps.map(({ text }) => text).join(' ')
+    expect(processText).toContain('ознакомительный разговор')
+    expect(processText).toContain('сам ищу источники')
+    expect(processText).toContain('сам пишу первый черновик')
+    expect(processText).toContain('вместе с экспертом')
+    expect(processText).toContain('Дистрибуция — отдельный этап')
+    expect(processText).not.toContain('заказчиком')
+    expect(processText).not.toContain('главред')
+    expect(editor.process.note).toContain('факты сверяю с экспертом')
+    expect(editor.process.note).not.toContain('проверку фактов делаю сам')
   })
 
   it('оставляет в опыте только согласованные роли и периоды', () => {
@@ -169,6 +193,19 @@ describe('content', () => {
       '2016—2024',
       '2024—2026',
     ])
+    expect(automation.experience.map(({ title }) => title)).toEqual([
+      'Веб-разработчик',
+      'Шеф-редактор',
+    ])
+    expect(editor.sections.experience.note).toBe(
+      '8 лет веб-разработки · 2 года в редактуре',
+    )
+    expect(editor.experience[1].text).toBe(
+      'Сайты на WordPress и Yii2. Поэтому с инженерами и разработчиками говорю на одном языке.',
+    )
+    expect(automation.sections.experience.note).toBe(
+      '8 лет веб-разработки · 2 года в редактуре',
+    )
     expect(automation.experience.map(({ text }) => text).join(' ')).not.toContain(
       'Код, который пишет модель',
     )

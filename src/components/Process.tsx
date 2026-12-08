@@ -12,7 +12,7 @@ export function Process() {
     >
       <header className="sheet-head">
         <h2 id="process-title">{title}</h2>
-        <p>{note}</p>
+        {note ? <p>{note}</p> : null}
       </header>
 
       {process.lead ? <p className="process-lead">{process.lead}</p> : null}

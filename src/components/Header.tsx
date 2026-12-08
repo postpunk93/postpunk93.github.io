@@ -10,7 +10,6 @@ export function Header() {
         <a className="mast-name" href="#top">
           {profile.name}
         </a>
-        <p className="mast-mid">портфолио · 2026</p>
         <nav className="mast-nav" aria-label="Версия страницы">
           <a href="/" aria-current={editor ? 'page' : undefined}>
             контент

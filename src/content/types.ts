@@ -5,7 +5,6 @@ export type SectionId = 'works' | 'process' | 'experience' | 'contacts'
 export interface Profile {
   name: string
   role: string
-  location: string
   availability: string
 }
 
@@ -48,7 +47,7 @@ export interface Contact {
 
 export interface SectionMeta {
   title: string
-  note: string
+  note?: string
 }
 
 export interface SiteContent {

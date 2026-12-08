@@ -12,7 +12,7 @@ export function Experience() {
     >
       <header className="sheet-head">
         <h2 id="experience-title">{title}</h2>
-        <p>{note}</p>
+        {note ? <p>{note}</p> : null}
       </header>
 
       <div className="cv">
