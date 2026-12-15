@@ -177,7 +177,7 @@ describe('content', () => {
     expect(processText).toContain('Дистрибуция — отдельный этап')
     expect(processText).not.toContain('заказчиком')
     expect(processText).not.toContain('главред')
-    expect(editor.process.note).toContain('проверка фактов остается за мной')
+    expect(editor.process.note).toContain('Чистовик и проверка фактов остаются за мной')
     expect(editor.process.note).not.toContain('проверку фактов делаю сам')
   })
 

@@ -93,7 +93,7 @@ export const tools: Work[] = [
     value: 'Автовёрстка',
     meta: 'Python · Playwright',
     summary:
-      'Верстаетс статью из Google Doc на площадки: VC, DTF, Пикабу, Хабр, Смартлаб, Дзен, ЖЖ и WordPress. Коллега пишет «сверстай статью» и получает черновики.',
+      'Верстает статью из Google Doc на площадки: VC, DTF, Пикабу, Хабр, Смартлаб, Дзен, ЖЖ и WordPress. Коллега пишет «сверстай статью» и получает черновики.',
     href: 'https://github.com/postpunk93/article-layout',
     kind: 'tool',
   },

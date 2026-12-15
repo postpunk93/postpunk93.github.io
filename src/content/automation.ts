@@ -44,7 +44,7 @@ export const automation: SiteContent = {
     {
       title: 'Веб-разработчик',
       period: '2016—2024',
-      text: 'Разрабатывал сайты на Wordpress и Yii2.',
+      text: 'Разрабатывал сайты на WordPress и Yii2.',
     },
   ],
   contacts,
