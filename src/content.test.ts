@@ -67,7 +67,7 @@ describe('content', () => {
         title: 'Claude API: что нужно знать и как подключить из России',
         href: 'https://habr.com/ru/companies/polzaai/articles/1067314/',
         value: '8.5K',
-        format: 'CEO-статья',
+        format: 'SEO-статья',
         task: 'Подписки в чат и переходы на сайт',
         metricLabel: 'Охват и читатели',
       },
