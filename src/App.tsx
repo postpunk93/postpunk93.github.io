@@ -1,47 +1,62 @@
 import { useEffect } from 'react'
-import { Contacts } from './components/Contacts'
-import { Cutter } from './components/Cutter'
-import { Experience } from './components/Experience'
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Process } from './components/Process'
-import { Works } from './components/Works'
-import { contentFor, getEdition } from './content'
-import { SiteProvider } from './content/context'
-import type { Edition } from './content/types'
+import { editor } from './content/Editor'
+import { automation } from './content/Automation'
+
+const telegram = 'https://t.me/protopunk70'
+const email = 'kuzakin.work@gmail.com'
+const editions = { editor, automation }
+type Edition = keyof typeof editions
 
 export default function App({ edition }: { edition?: Edition } = {}) {
-  const site = contentFor(edition ?? getEdition())
+  const selected =
+    edition ??
+    (document.documentElement.dataset.edition === 'automation'
+      ? 'automation'
+      : 'editor')
+  const site = editions[selected]
+  const other = selected === 'editor' ? 'automation' : 'editor'
 
   useEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (!id) return
-
-    const target = document.getElementById(id)
+    const target = document.getElementById(location.hash.slice(1))
     if (!target) return
-
-    const frame = requestAnimationFrame(() => {
-      target.scrollIntoView({ block: 'start' })
-    })
+    const frame = requestAnimationFrame(() => target.scrollIntoView())
     return () => cancelAnimationFrame(frame)
   }, [])
 
   return (
-    <SiteProvider site={site}>
+    <div className="desk" id="top">
       <a className="skip" href="#main">
         Перейти к содержанию
       </a>
-      <Cutter />
-      <Header />
+      <header>
+        Александр Кузакин<a href={telegram}>Telegram</a>
+      </header>
       <main id="main">
-        <Hero />
-        <Works />
-        <Process />
-        <Experience />
-        <Contacts />
+        <div className="spread opening">
+          <div className="bio">
+            <div className="portrait-row">
+              <h1>{site.role}</h1>
+              <img src="/portrait.png" alt="Александр Кузакин" />
+            </div>
+            {site.lead.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          {site.featured}
+        </div>
+        <div className="spread">{site.columns}</div>
+        <section className="closing" id="contacts">
+          {site.contact}
+          <p>
+            <a href={telegram}>Написать в Telegram</a> ·{' '}
+            <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        </section>
       </main>
-      <Footer />
-    </SiteProvider>
+      <footer>
+        <a href={other === 'editor' ? '/' : '/ai/'}>{editions[other].role}</a>
+        <a href="#top">Наверх</a>
+      </footer>
+    </div>
   )
 }

@@ -11,10 +11,10 @@ describe('pages', () => {
   it('использует актуальные метаданные редакторской версии', () => {
     expect(editor).toContain('data-edition="editor"')
     expect(editor).toContain(
-      '<title>Александр Кузакин — редактор для IT и B2B</title>',
+      '<title>Александр Кузакин — пишущий редактор для IT и B2B</title>',
     )
     expect(editor).toContain(
-      'Пишу статьи под задачи бизнеса. Помогаю привлекать заявки, регистрации и подписки.',
+      'Пишу о том, как инженеры находят причины брака',
     )
     expect(editor).not.toContain('Четыре лонгрида в месяц')
     expect(editor).not.toContain('141 тыс.')
@@ -25,11 +25,11 @@ describe('pages', () => {
   it('использует актуальные метаданные версии автоматизатора', () => {
     expect(automation).toContain('data-edition="automation"')
     expect(automation).toContain(
-      '<title>Александр Кузакин — AI-автоматизатор</title>',
+      '<title>Александр Кузакин — специалист по автоматизации с ИИ</title>',
     )
-    expect(automation).toContain('AI-автоматизатор')
+    expect(automation).not.toContain('AI-автоматизатор')
     expect(automation).toContain(
-      'Наблюдаю за работой команды, нахожу повторяющиеся задачи и собираю для них инструменты. Проверяю их вместе с коллегами, которые будут ими пользоваться.',
+      'Делаю инструменты для задач, которые приходится повторять изо дня в день.',
     )
     expect(automation).not.toContain('4 ч → 10 мин')
     expect(automation).not.toContain('10 минут вместо четырёх часов')
