@@ -170,13 +170,36 @@ describe('content', () => {
       'Работаю над выпуском',
     ])
     const processText = editor.process.steps.map(({ text }) => text).join(' ')
-    expect(processText).toContain('ознакомительный разговор')
-    expect(processText).toContain('сам ищу источники')
+    expect(editor.process.steps[0].text).toContain('Для интервью')
+    expect(editor.process.steps[0].text).toContain(
+      'Если тема интервью размыта, начинаю с ознакомительного разговора',
+    )
+    expect(editor.process.steps[0].text).toContain(
+      'Если тема уже есть, готовлю вопросы к подробному интервью',
+    )
+    expect(processText).toContain('или сам ищу источники')
     expect(processText).toContain('сам пишу первый черновик')
     expect(processText).toContain('вместе с экспертом')
     expect(processText).toContain('Дистрибуция — отдельный этап')
-    expect(processText).not.toContain('заказчиком')
-    expect(processText).not.toContain('главред')
+    expect(processText).toContain('публикую статью')
+    const processCopy = [
+      editor.process.lead,
+      ...editor.process.steps.flatMap(({ title, text }) => [title, text]),
+      editor.process.note,
+    ].join(' ').toLowerCase()
+    for (const internalDetail of [
+      /заказчик/iu,
+      /клиент/iu,
+      /бриф/iu,
+      /главред|главн[а-яё]*\s+редактор/iu,
+      /правк/iu,
+      /\bctr\b/iu,
+      /discover/iu,
+      /скрипт/iu,
+      /выстрел/iu,
+    ]) {
+      expect(processCopy).not.toMatch(internalDetail)
+    }
     expect(editor.process.note).toContain('Чистовик и проверка фактов остаются за мной')
     expect(editor.process.note).not.toContain('проверку фактов делаю сам')
   })
